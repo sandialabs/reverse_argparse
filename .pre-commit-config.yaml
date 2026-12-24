@@ -12,7 +12,7 @@ ci:
 repos:
 
     - repo: https://github.com/astral-sh/ruff-pre-commit
-      rev: v0.16.10
+      rev: v0.17.8
       hooks:
         - id: ruff-check
         - id: ruff-format
@@ -23,7 +23,7 @@ repos:
         - id: gitleaks
 
     - repo: https://github.com/pre-commit/mirrors-mypy
-      rev: v2.4.0
+      rev: v2.5.0
       hooks:
           - id: mypy
             additional_dependencies: ["dateparser", "types-dateparser"]
@@ -59,6 +59,6 @@ repos:
             additional_dependencies: ["poetry"]
 
     - repo: https://github.com/shellcheck-py/shellcheck-py
-      rev: v0.11.0.1
+      rev: v0.12.0.1
       hooks:
         - id: shellcheck
