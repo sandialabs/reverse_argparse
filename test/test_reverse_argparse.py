@@ -663,19 +663,37 @@ def test__unparse_sub_parsers_action_nested() -> None:
             ["--foo"],
             {"action": "extend", "nargs": "*"},
             "--foo bar --foo baz bif",
-            "    --foo bar baz bif",
+            ["    --foo bar baz bif"],
         ),
         (
             ["--nums"],
             {"action": "extend", "nargs": "+", "type": int},
             "--nums 1 2",
-            "    --nums 1 2",
+            ["    --nums 1 2"],
         ),
         (
             ["--words"],
             {"action": "extend", "nargs": "+"},
             "--words 'a b' c",
-            "    --words 'a b' c",
+            ["    --words 'a b' c"],
+        ),
+        (
+            ["--foo"],
+            {"action": "extend", "nargs": "*"},
+            "",
+            [],
+        ),
+        (
+            ["--foo"],
+            {"action": "extend", "nargs": "+", "default": []},
+            "",
+            [],
+        ),
+        (
+            ["--foo"],
+            {"action": "extend", "nargs": "*", "default": "bar"},
+            "",
+            ["    --foo bar"],
         ),
     ],
 )
@@ -683,7 +701,7 @@ def test__unparse_extend_action(
     add_args: list[str],
     add_kwargs: dict[str, Any],
     args: str,
-    expected: str,
+    expected: list[str],
 ) -> None:
     """Ensure ``extend`` actions are handled appropriately."""
     parser = ArgumentParser()
@@ -691,7 +709,7 @@ def test__unparse_extend_action(
     namespace = parser.parse_args(shlex.split(args))
     unparser = ReverseArgumentParser(parser, namespace)
     unparser._unparse_extend_action(action)
-    assert unparser._args[1:] == [expected]
+    assert unparser._args[1:] == expected
 
 
 @pytest.mark.parametrize(
