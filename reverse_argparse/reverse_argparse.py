@@ -498,13 +498,18 @@ class ReverseArgumentParser:
             action:  The :class:`_ExtendAction` in question.
         """
         values = getattr(self._namespace, action.dest)
-        if values is not None:
-            self._append_list_of_args(
-                [
-                    self._get_option_string(action),
-                    *(quote_arg_if_necessary(str(value)) for value in values),
-                ]
-            )
+        if values is None:
+            return
+        if not isinstance(values, list):
+            values = [values]
+        if not values:
+            return
+        self._append_list_of_args(
+            [
+                self._get_option_string(action),
+                *(quote_arg_if_necessary(str(value)) for value in values),
+            ]
+        )
 
     def _unparse_boolean_optional_action(self, action: Action) -> None:
         """
